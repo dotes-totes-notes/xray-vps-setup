@@ -3,270 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход в Confluence</title>
+    <meta name="description" content="Личный блог Дмитрия о системном администрировании, сетевых технологиях и самоходных серверах. Заметки по Linux, Docker и сетям.">
+    <meta name="author" content="Artem Sorokin">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>А. Сорокин — заметки об администрировании и сетях</title>
     <style>
+        :root {
+            --bg: #fbfaf7;
+            --card: #ffffff;
+            --text: #2b2b2b;
+            --muted: #6b6b6b;
+            --accent: #2f6f4f;
+            --border: #e6e2d8;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f4f5f7;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
         }
-
-        .login-container {
-            background-color: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-            width: 350px;
-            text-align: center;
+        header {
+            border-bottom: 1px solid var(--border);
+            background: var(--card);
         }
-
-        .logo {
-            margin-bottom: 20px;
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-
-        .logo img {
-            width: 120px;
+        .site-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 28px 0 18px;
         }
-
-        h2 {
-            margin-bottom: 20px;
-            font-size: 24px;
-            color: #0052cc;
-        }
-
-        input[type="text"], input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #dfe1e6;
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-
-        .error {
-            border-color: red;
-        }
-
-        .error-message {
-            color: red;
-            font-size: 14px;
-            display: none;
-            margin-top: 10px;
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #0052cc;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-top: 20px;
-        }
-
-        button:hover {
-            background-color: #0747a6;
-        }
-
-        .help-links {
-            margin-top: 20px;
-            font-size: 14px;
-        }
-
-        .help-links a {
-            color: #0052cc;
-            text-decoration: none;
-        }
-
-        .help-links a:hover {
-            text-decoration: underline;
-        }
-         /* Стили для модального окна */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.4);
-            padding-top: 60px;
-        }
-
-        .modal-content {
-            background-color: white;
-            margin: 5% auto;
-            padding: 20px;
-            border: 1px solid #888;
-            width: 80%;
-            max-width: 400px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
+        .site-title {
+            font-size: 26px;
             font-weight: bold;
-            cursor: pointer;
-        }
-
-        .close:hover,
-        .close:focus {
-            color: black;
+            color: var(--text);
             text-decoration: none;
-            cursor: pointer;
         }
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 15px;
+            font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+        }
+        nav a:hover { text-decoration: underline; }
+        main { padding: 36px 0 20px; }
+        .intro {
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 34px;
+        }
+        article.post {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 22px 26px;
+            margin-bottom: 22px;
+        }
+        article.post h2 {
+            margin: 0 0 6px;
+            font-size: 21px;
+        }
+        article.post h2 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        article.post h2 a:hover { color: var(--accent); }
+        .post-meta {
+            font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+        article.post p { margin: 0 0 10px; }
+        .read-more {
+            font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .read-more:hover { text-decoration: underline; }
+        aside.about {
+            border-top: 1px solid var(--border);
+            margin-top: 10px;
+            padding: 26px 0;
+        }
+        aside.about h3 { font-size: 18px; margin: 0 0 8px; }
+        aside.about p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 0 34px;
+            font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
 
-<div class="login-container">
-    <div class="logo">
-        <img src="https://cdn.icon-icons.com/icons2/2429/PNG/512/confluence_logo_icon_147305.png" alt="Confluence">
+<header>
+    <div class="wrap site-head">
+        <a class="site-title" href="/">Артём Сорокин</a>
+        <nav>
+            <a href="#posts">Статьи</a>
+            <a href="#about">Обо мне</a>
+            <a href="mailto:me@sorokin.dev">Почта</a>
+        </nav>
     </div>
-    <h2 id="login-title">Войти в Confluence</h2>
-    <form id="login-form">
-        <input type="text" id="username" name="username" placeholder="Адрес электронной почты">
-        <input type="password" id="password" name="password" placeholder="Введите пароль">
-        <button type="submit" id="login-button">Войти</button>
-    </form>
-    <div id="error-message" class="error-message">Неправильное имя пользователя или пароль.</div>
-    <div class="help-links">
-        <a href="#" id="forgot-link">Не удается войти?</a> • <a href="#" id="create-link">Создать аккаунт</a>
+</header>
+
+<main class="wrap">
+    <p class="intro">
+        Личный блог о системном администрировании, сетях и инфраструктуре.
+        Пишу о том, что настройка на практике: Linux, Docker, мониторинг.
+    </p>
+
+    <section id="posts">
+        <article class="post">
+            <h2><a href="#posts">Как я держал домашний сервер в Docker два года без единого простоя</a></h2>
+            <div class="post-meta">12 декабря 2026 · инфраструктура · 7 мин</div>
+            <p>
+                Разбираю свою схему: compose-файлы, автоперезапуск после обновлений ядра,
+                бэкапы томов и почему я отказался от Kubernetes ради одной машины.
+                Плюс пара граблей, на которые наступил, чтобы вам не приходилось.
+            </p>
+            <a class="read-more" href="#posts">Читать далее →</a>
+        </article>
+
+        <article class="post">
+            <h2><a href="#posts">Мониторинг на голом Linux: cron, curl и немного арифметики</a></h2>
+            <div class="post-meta">9 ноября 2026 · мониторинг · 5 мин</div>
+            <p>
+                Не нужен Grafana и стек из десяти контейнеров, чтобы понимать,
+                жив ли сервер. Показываю минимальный набор проверок: доступность,
+                диск, память, сертификаты — и как слать себе уведомления в мессенджер.
+            </p>
+            <a class="read-more" href="#posts">Читать далее →</a>
+        </article>
+    </section>
+
+    <aside class="about" id="about">
+        <h3>Обо мне</h3>
+        <p>
+            Меня зовут Артём. Двенадцать лет занимаюсь системным администрированием:
+            от офисных парков серверов до однокомпьютерной домашней лаборатории.
+            Здесь я собираю заметки, которые сам бы искал в гугле и не находил.
+        </p>
+        <p>
+            Мнения в статьях — личные, не работодателя. Материалы можно цитировать
+            со ссылкой на источник.
+        </p>
+    </aside>
+</main>
+
+<footer>
+    <div class="wrap">
+        © 2024–2026 Артём Сорокин · <a href="mailto:me@sorokin.dev">me@sorokin.dev</a> ·
+        Сделано вручную, без трекеров и куки-баннеров.
     </div>
-</div>
-
-<div id="myModal" class="modal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <p id="modal-text">Для создания аккаунта обратитесь к администратору.</p>
-    </div>
-</div>
-
-<script>
-    function setLanguage(lang) {
-        const elements = {
-            'ru': {
-                loginTitle: 'Войти в Confluence',
-                usernamePlaceholder: 'Адрес электронной почты',
-                passwordPlaceholder: 'Введите пароль',
-                loginButton: 'Войти',
-                forgotLink: 'Не удается войти?',
-                createLink: 'Создать аккаунт',
-                createAccountText: 'Для создания аккаунта обратитесь к администратору.',
-                forgotPasswordText: 'Для восстановления доступа обратитесь к администратору.',
-                errorMessage: 'Неправильное имя пользователя или пароль.'
-            },
-            'en': {
-                loginTitle: 'Login to Confluence',
-                usernamePlaceholder: 'Email address',
-                passwordPlaceholder: 'Enter password',
-                loginButton: 'Login',
-                forgotLink: 'Can\'t log in?',
-                createLink: 'Create an account',
-                createAccountText: 'To create an account, please contact your administrator.',
-                forgotPasswordText: 'To recover access, please contact your administrator.',
-                errorMessage: 'Incorrect username or password.'
-            }
-        };
-
-        document.getElementById('login-title').innerText = elements[lang].loginTitle;
-        document.getElementById('username').placeholder = elements[lang].usernamePlaceholder;
-        document.getElementById('password').placeholder = elements[lang].passwordPlaceholder;
-        document.getElementById('login-button').innerText = elements[lang].loginButton;
-        document.getElementById('forgot-link').innerText = elements[lang].forgotLink;
-        document.getElementById('create-link').innerText = elements[lang].createLink;
-
-        // Устанавливаем тексты для модальных окон и сообщений об ошибках
-        document.getElementById('create-link').dataset.modalText = elements[lang].createAccountText;
-        document.getElementById('forgot-link').dataset.modalText = elements[lang].forgotPasswordText;
-        document.getElementById('error-message').innerText = elements[lang].errorMessage;
-    }
-
-    function detectLanguage() {
-        const userLang = navigator.language || navigator.userLanguage;
-        if (userLang.startsWith('ru')) {
-            setLanguage('ru');
-        } else {
-            setLanguage('en');
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', detectLanguage);
-
-    var modal = document.getElementById("myModal");
-
-    var span = document.getElementsByClassName("close")[0];
-
-    function openModal(text) {
-        document.getElementById('modal-text').innerText = text;
-        modal.style.display = "block";
-    }
-
-    document.getElementById("create-link").onclick = function(event) {
-        event.preventDefault();
-        openModal(this.dataset.modalText);
-    }
-
-    document.getElementById("forgot-link").onclick = function(event) {
-        event.preventDefault();
-        openModal(this.dataset.modalText);
-    }
-
-    span.onclick = function() {
-        modal.style.display = "none";
-    }
-
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
-
-    document.getElementById('login-form').onsubmit = function(event) {
-        event.preventDefault();
-        var username = document.getElementById('username');
-        var password = document.getElementById('password');
-        var errorMessage = document.getElementById('error-message');
-
-        username.classList.remove('error');
-        password.classList.remove('error');
-        errorMessage.style.display = 'none';
-
-        var hasError = false;
-        if (username.value.trim() === '') {
-            username.classList.add('error');
-            hasError = true;
-        }
-        if (password.value.trim() === '') {
-            password.classList.add('error');
-            hasError = true;
-        }
-
-        if (hasError) {
-            return;
-        }
-
-        errorMessage.style.display = 'block';
-    };
-
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
-</script>
+</footer>
 
 </body>
 </html>

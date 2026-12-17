@@ -160,7 +160,7 @@ xray_setup() {
   mkdir -p xray caddy/templates
   #cat ./templates_for_script/xray | envsubst > ./xray/config.json
   cat ./templates_for_script/Caddyfile.tpl | envsubst > ./caddy/Caddyfile
-  #cp ./templates_for_script/confluence_page ./caddy/templates/index.html
+  # Страница маскировки уже лежит в репозитории: caddy/templates/index.html (+ favicon.svg, robots.txt)
   if [[ $PROTO == "tcp" ]]; then
     cat ./templates_for_script/xray_tcp.tpl | envsubst > ./xray/config.json
     final_msg="Clipboard string format:

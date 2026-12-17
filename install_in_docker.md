@@ -216,15 +216,21 @@ http://$VLESS_DOMAIN {
 ```
 
 </details>
-Настроив caddy требуется добавить страницу для маскировки. Для xray и marzban команды отличаются:  
-Xray  
+Настроив Caddy, требуется добавить страницу для маскировки. Готовая страница лежит в самом репозитории в `caddy/templates/` — это блог-заглушка без формы входа (регистрация домена не принимает её за фишинг). Скачивайте все три файла, иначе сайт будет выглядеть подозрительно:
 
+Xray  
 ```bash
-wget -qO- https://raw.githubusercontent.com/Jolymmiles/confluence-marzban-home/main/index.html  | envsubst > /opt/xray-vps-setup/caddy/templates/index.html
+BASE=https://raw.githubusercontent.com/dotes-totes-notes/xray-vps-setup/main/caddy/templates
+mkdir -p /opt/xray-vps-setup/caddy/templates
+for f in index.html favicon.svg robots.txt; do
+  wget -qO "/opt/xray-vps-setup/caddy/templates/$f" "$BASE/$f"
+done
 ```
-Marzban
+Marzban — та же страница кладётся в шаблон главной Marzban:
 ```bash
-wget -qO- https://raw.githubusercontent.com/Jolymmiles/confluence-marzban-home/main/index.html  | envsubst > /opt/xray-vps-setup/marzban/templates/home/index.html
+BASE=https://raw.githubusercontent.com/dotes-totes-notes/xray-vps-setup/main/caddy/templates
+mkdir -p /opt/xray-vps-setup/marzban/templates/home
+wget -qO /opt/xray-vps-setup/marzban/templates/home/index.html "$BASE/index.html"
 ```
 
 После этого надо создать файл конфигурации Xray, если вы ставите marzban, то он будет находится в `/opt/xray-vps-setup/marzban/xray_config.json`, если чистый xray, то `/opt/xray-vps-setup/xray/config.json`  
